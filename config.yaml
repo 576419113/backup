@@ -41,4 +41,4 @@ backup:
 post_script:
     - "rm -rf backup/mpv/screenshots/*"
     - "rm -rf backup/mpv/cache/watch_later/*"
-    - "rm -rf backup/mpv/cache/shader_cache/*"
+    - "rm -rf backup/mpv/cache/shaders_cache/*"
