@@ -1,0 +1,14 @@
+[Trigger]
+Operation=Install
+Operation=Upgrade
+Operation=Remove
+Type=Package
+Target = easyeffects
+Target = lsp-plugins
+Target = zam-plugins
+Target = qtractor
+
+[Action]
+Description = Removing some desktops...
+When = PostTransaction
+Exec = /bin/bash -c 'cd /usr/share/applications; find . -type f -name "lsp-plugins.desktop" -delete; find . -type f -name "com.zamaudio.*.desktop" -delete; find . -type f -name "org.rncbc.qtractor.desktop" -delete'

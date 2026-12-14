@@ -1,0 +1,11 @@
+[Trigger]
+Operation=Install
+Operation=Upgrade
+Operation=Remove
+Type=Package
+Target = hwloc
+
+[Action]
+Description = Removing some desktops...
+When = PostTransaction
+Exec = /bin/bash -c 'cd /usr/share/applications; find . -type f -name "lstopo.desktop" -delete'

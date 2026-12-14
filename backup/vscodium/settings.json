@@ -11,7 +11,11 @@
         ".clangd": "yaml",
         "**/lang/*.ts": "xml",
         "*.desktop": "ini",
-        "fonts.conf": "xml"
+        "fonts.conf": "xml",
+        "*mirrorlist": "ini",
+        "*.rules": "ini",
+        "/etc/pacman.d/hooks/*.hook": "ini",
+        "grub": "ini"
     },
     "editor.formatOnType": true,
     "diffEditor.codeLens": true,
@@ -84,6 +88,10 @@
         {
             "name": "Qt-5.15.19-linux-g++-x86_64_from_PATH",
             "path": "/usr/bin/qtpaths"
+        },
+        {
+            "name": "Qt-5.15.19-linux-g++-x86_64_from_PATH",
+            "path": "/usr/bin/qmake"
         }
     ],
     "qt-qml.doNotAskForQmllsDownload": true,
@@ -97,6 +105,8 @@
     "xml.catalogs": [
         "/etc/xml/catalog"
     ],
-    "python.defaultInterpreterPath": "/home/beiming/miniconda3/envs/unitypy/bin/python",
-    "terminal.integrated.inheritEnv": false
+    "python.defaultInterpreterPath": "/bin/python",
+    "terminal.integrated.inheritEnv": false,
+    "plantuml.jar": "/usr/share/java/plantuml/plantuml.jar",
+    "editor.largeFileOptimizations": false,
 }

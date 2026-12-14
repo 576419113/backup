@@ -8,7 +8,7 @@ _plugin_load() {
     local plugin_path="$plugins_dir/${plugin_url:t}/$plugin_relpath"
     if [[ ! -f "$plugin_path" ]]; then
         echo "Installing plugin ${plugin_url:t}..."
-        git clone "$plugin_url" "$plugins_dir/${plugin_url:t}">/dev/null
+        git clone --depth 1 "$plugin_url" "$plugins_dir/${plugin_url:t}">/dev/null
         echo "Plugin installed successfully."
     fi
     source "$plugin_path"
@@ -41,7 +41,3 @@ else
 fi
 unset __conda_setup
 # <<< conda initialize <<<
-
-
-# Unity CLI
-case ":${PATH}:" in *:"$HOME/.local/bin":*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac

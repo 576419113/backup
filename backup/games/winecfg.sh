@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # ===== 用户配置区域 =====
-PROTON_PATH="/usr/share/steam/compatibilitytools.d/proton-cachyos-slr"             # 替换为你的应用路径
-PFX_DIR="$HOME/.local/share/Steam/steamapps/compatdata/2401970"       # 独立前缀目录
+PROTON_PATH="/usr/share/steam/compatibilitytools.d/proton-ge-custom"             # 替换为你的应用路径
+PFX_DIR="$HOME/.local/share/Steam/steamapps/compatdata/2001760"       # 独立前缀目录
 #steam游戏参考为steamapps/compatdata/491950/
 # ========================
 
@@ -33,14 +33,6 @@ export VKD3D_SHADER_CACHE_PATH="$HOME/.cache/vkd3d"
 export VKD3D_DEBUG=trace
 export VKD3D_SHADER_DEBUG=trace
 export VKD3D_LOG_FILE="$HOME/.config/vkd3d/vkd3d.log"
-# 英伟达配置(OpenGL多线程优化，着色器缓存，nvapi，DLSS指示)
-export __GL_THREADED_OPTIMIZATIONS=1
-export __GL_SHADER_DISK_CACHE=1
-export __GL_SHADER_DISK_CACHE_PATH="$HOME/.nv/GLCache"
-export __GL_SHADER_DISK_CACHE_SKIP_CLEANUP=1
-export __GL_SHADER_DISK_CACHE_SKIP_VALIDATION=1
-export PROTON_ENABLE_NVAPI=1
-export PROTON_DLSS_INDICATOR=1
 #export PROTON_VKD3D_HEAP=1 VKD3D_CONFIG=sync,descriptor_heap
 export PROTON_DXVK_GPLASYNC=1
 export GST_PLUGIN_PATH=/usr/lib/gstreamer-1.0
@@ -59,8 +51,8 @@ if [ ! -d "$PFX_DIR/pfx" ]; then
 fi
 
 # 启动应用程序
-echo "使用 Proton-Cachyos 启动应用程序..."
+echo "使用 Proton-GE 启动应用程序..."
 # 设置手柄控制
-#"$PROTON_PATH/proton" run control joy.cpl
+"$PROTON_PATH/proton" run control joy.cpl
 # winecfg
-"$PROTON_PATH/proton" run winecfg
+#"$PROTON_PATH/proton" run winecfg

@@ -17,6 +17,9 @@ alias vihyprarch='nvim ~/Documents/HyprArch.md'
 alias alist='cd ~/.local/share/alist; alist'
 # 启动 llama.cpp
 alias llama='~/Projects/llama.cpp/build/bin/llama'
+# 启用/停止clash代理环境变量
+alias clash_proxy_on='export http_proxy=http://127.0.0.1:7897; export https_proxy=https://127.0.0.1:7897'
+alias clash_proxy_off='unset http_proxy; unset https_proxy'
 
 # cd config/data
 cdc() {
@@ -73,4 +76,53 @@ ffmpeg-tool()
             return 1
             ;;
     esac
+}
+
+# Docker 拉取长链接并快速改名
+dokcer-long-pull()
+{
+    if [[ $# -ne 2 ]]; then
+        echo "Usage: docker-long-pull <url> <tag>"
+        return 1
+    fi
+    local line_count
+    line_count=$(docker image ls "$1" | wc -l)
+    if [[ $line_count -eq 2 ]]; then
+        echo "The image $1 has existed! "
+        return 1
+    fi
+    echo "docker pull $1"
+    docker pull "$1"
+    echo "docker tag $1 $2"
+    docker tag "$1" "$2"
+    echo "docker rmi $1"
+    docker rmi "$1"
+}
+
+# 将 /home/beiming/Projects/Beiming C++ Library/clang-format/beiming.yaml 连接到当前目录
+gen_clang-format()
+{
+    echo 'ln -s "/home/beiming/Projects/Beiming C++ Library/clang-format/beiming.yaml" -f .clang-format'
+    ln -s "/home/beiming/Projects/Beiming C++ Library/clang-format/beiming.yaml" -f .clang-format
+}
+
+# 将目录转化为禁用写时复制的目录，确保安全性不删除原始文件夹
+btrfs+C()
+{
+    if [[ $# -ne 1 ]]; then
+        echo "Usage: btrfs+C <directory>"
+        return 1
+    fi
+    if [[ ! -d "$1" ]]; then
+        echo "Error: no such directory $1"
+        return 1
+    fi
+    echo "mv $1 $1.old"
+    mv "$1" "$1.old"
+    echo "mkdir $1"
+    mkdir "$1"
+    echo "sudo chattr +C $1"
+    sudo chattr +C "$1"
+    echo "cp -a --reflink=never $1.old/. $1"
+    cp -a --reflink=never "$1.old/." "$1"
 }

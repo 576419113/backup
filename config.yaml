@@ -1,5 +1,5 @@
-# script 内为执行脚本，在备份前
-script:
+# pre_script 内为前置执行脚本，在备份前
+pre_script:
     - "codium --list-extensions > ~/.config/VSCodium/User/extensions.txt"
 # backup 内为需要备份的内容，*匹配与.匹配(含隐藏文件)，键为备份标识，-减号将保留备份配置
 backup:
@@ -11,10 +11,15 @@ backup:
     rime:
         - "~/.local/share/fcitx5/rime/wanxiang.userdb"
         - "~/.local/share/fcitx5/rime/*custom.yaml"
-    pacman: "/etc/pacman.d/hooks/."
+    pacman:
+        - "/etc/pacman.d/hooks"
+        - "/etc/pacman.d/mirrorlist"
+        - "/etc/pacman.d/cachyos-mirrorlist"
+        - "/etc/pacman.d/cachyos-v3-mirrorlist"
+        - "/etc/pacman.d/cachyos-v4-mirrorlist"
     Beiming\ C++\ Library: "~/Projects/Beiming\\ C++\\ Library/."
     tlp: "/etc/tlp.conf"
-    nvim: "~/.config/nvim/."
+    -nvim: "~/.config/nvim/."
     zsh: "~/.config/zsh/."
     kitty: "~/.config/kitty/."
     -hyprland:
@@ -27,8 +32,13 @@ backup:
     vscodium:
         - "~/.config/VSCodium/User/settings.json"
         - "~/.config/VSCodium/User/extensions.txt"
-    leetcode: "~/.leetcode/."
+    -leetcode: "~/.leetcode/."
     kdeplasma:
         - "~/.config/kglobalshortcutsrc"
         - "~/.config/kwinrulesrc"
-    games: "~/Games/wine/*.sh"
+    games: "~/Games/*.sh"
+# post_script 内为后置执行脚本，在备份前
+post_script:
+    - "rm -rf backup/mpv/screenshots/*"
+    - "rm -rf backup/mpv/cache/watch_later/*"
+    - "rm -rf backup/mpv/cache/shader_cache/*"

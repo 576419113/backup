@@ -1,0 +1,11 @@
+[Trigger]
+Operation=Install
+Operation=Upgrade
+Operation=Remove
+Type=Package
+Target = rmpc
+
+[Action]
+Description = Removing some desktops...
+When = PostTransaction
+Exec = /bin/bash -c 'cd /usr/share/applications; find . -type f -name "rmpc.desktop" -delete'

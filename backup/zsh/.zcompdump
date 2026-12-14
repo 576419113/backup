@@ -1,4 +1,4 @@
-#files: 1097	version: 5.9.2
+#files: 1096	version: 5.9.2
 
 _comps=(
 '-' '_precommand'
@@ -163,7 +163,6 @@ _comps=(
 'cal' '_cal'
 'calendar' '_calendar'
 'cap' '_cap'
-'cargo' '_cargo'
 'cask' '_cask'
 'cat' '_cat'
 'catchsegv' '_precommand'
@@ -331,6 +330,7 @@ _comps=(
 'distro-info' '_distro_info'
 'django-admin' '_django'
 'django-admin.py' '_django'
+'dkms' '_dkms'
 'dmake' '_make'
 'dmesg' '_dmesg'
 'dmidecode' '_dmidecode'
@@ -449,7 +449,6 @@ _comps=(
 'fixwpps' '_psutils'
 'fixwwps' '_psutils'
 'flac' '_flac'
-'flatpak' '_flatpak'
 'flex' '_flex'
 'flex++' '_flex'
 'flipdiff' '_patchutils'
@@ -805,11 +804,10 @@ _comps=(
 'kitty' '_kitty'
 'knock' '_knock'
 'konqueror' '_webbrowser'
-'konsole' '_konsole'
-'konsoleprofile' '_konsole'
 'kpartx' '_kpartx'
 'kpdf' '_pdf'
 'krunner' '_krunner'
+'kscreenctl' '_kscreenctl'
 'kscreen-doctor' '_kscreen-doctor'
 'ksh' '_sh'
 'ksh88' '_sh'
@@ -1113,6 +1111,8 @@ _comps=(
 'numfmt' '_numfmt'
 'nvim' '_vim'
 'nvm' '_nvm'
+'_nvme' '_nvme'
+'nvme' '_nvme'
 'objdump' '_objdump'
 'od' '_od'
 'ogg123' '_vorbis'
@@ -1263,6 +1263,7 @@ _comps=(
 'print' '_print'
 'printenv' '_printenv'
 'printf' '_print'
+'profile-sync-daemon' '_psd'
 'prompt' '_prompt'
 'protoc' '_protoc'
 'prove' '_prove'
@@ -1277,6 +1278,7 @@ _comps=(
 'ps2pdfwr' '_postscript'
 'ps2ps' '_postscript'
 'psbook' '_psutils'
+'psd' '_psd'
 'psed' '_sed'
 'psig' '_pids'
 'psmerge' '_psutils'
@@ -1314,7 +1316,6 @@ _comps=(
 'qdbus' '_qdbus'
 'qiv' '_qiv'
 'qmk' '_qmk'
-'qpdf' '_qpdf'
 'quilt' '_quilt'
 'r' '_fc'
 'rails' '_rails'
@@ -1433,7 +1434,6 @@ _comps=(
 'scriptreplay' '_script'
 'scrub' '_scrub'
 'sd' '_sd'
-'sdd' '_sdd'
 'sdkmanager' '_sdkmanager'
 'seaf-cli' '_seafile'
 'sealert' '_selinux'
@@ -2146,18 +2146,18 @@ bindkey '^[/' _history-complete-older
 bindkey '^[~' _bash_complete-word
 
 autoload -Uz _adb _arch-chroot _bluetoothctl _bootctl _busctl \
-            _bwrap _cargo _checkupdates _chwd _codium \
-            _coredumpctl _ctr _curl _devtools _docker \
+            _bwrap _checkupdates _chwd _codium _coredumpctl \
+            _ctr _curl _devtools _dkms _docker \
             _dolphin _dotnet _dualsensectl _fastboot _fastfetch \
-            _fd _flatpak _genfstab _glow _gum \
-            _hg _hostnamectl _img2sixel _insmod _journalctl \
-            _kdeconnect _kde-inhibit _kernel-install _kitty _konsole \
-            _krunner _kscreen-doctor _localectl _loginctl _lsmod \
-            _machinectl _meson _mkinitcpio _mpv _netctl \
-            _networkctl _ninja _oomctl _p11-kit _paccache \
+            _fd _genfstab _glow _gum _hg \
+            _hostnamectl _img2sixel _insmod _journalctl _kdeconnect \
+            _kde-inhibit _kernel-install _kitty _krunner _kscreenctl \
+            _kscreen-doctor _localectl _loginctl _lsmod _machinectl \
+            _meson _mkinitcpio _mpv _netctl _networkctl \
+            _ninja _nvme _oomctl _p11-kit _paccache \
             _pacdiff _paclist _paclog-pkglist _pacman _pacscripts \
             _pacsearch _pacsort _pacstrap _pactree _parallel \
-            _pip _pkgfile _plasmashell _pulseaudio _qpdf \
+            _pip _pkgfile _plasmashell _psd _pulseaudio \
             _rankmirrors _resolvectl _reuse _rg _rmmod \
             _rmpc _run0 _sd _sd_bus_address _sd_hosts_or_user_at_host \
             _sd_machines _sd_outputmodes _sd_unit_files _sensors _sensors-detect \
@@ -2355,16 +2355,15 @@ autoload -Uz _adb _arch-chroot _bluetoothctl _bootctl _busctl \
             _pre-commit _protoc _pwsh _pygmentize _qmk \
             _rails _ralio _rdfind _redis-cli _rev \
             _rfkill _rmlint _rslsync _rspec _rubocop \
-            _sbt _scala _screencapture _scrub _sdd \
-            _sdkmanager _setcap _setup.py _shallow-backup _shellcheck \
-            _showoff _sox_ng _srm _sslscan _subliminal \
-            _supervisord _svm _swaplabel _swapoff _swapon \
-            _teamocil _textutil _thor _tmuxinator _tmuxp \
-            _tox _tsc _ts-node _tsx _udisksctl \
-            _ufw _uuidd _uuidgen _uuidparse _vipw \
-            _virtualbox _vnstat _wdctl _wemux _wg-quick \
-            _xdg-mime _xsel _yamllint _yarn _zcash-cli \
-            _zramctl
+            _sbt _scala _screencapture _scrub _sdkmanager \
+            _setcap _setup.py _shallow-backup _shellcheck _showoff \
+            _sox_ng _srm _sslscan _subliminal _supervisord \
+            _svm _swaplabel _swapoff _swapon _teamocil \
+            _textutil _thor _tmuxinator _tmuxp _tox \
+            _tsc _ts-node _tsx _udisksctl _ufw \
+            _uuidd _uuidgen _uuidparse _vipw _virtualbox \
+            _vnstat _wdctl _wemux _wg-quick _xdg-mime \
+            _xsel _yamllint _yarn _zcash-cli _zramctl
 autoload -Uz +X _call_program
 
 typeset -gUa _comp_assocs

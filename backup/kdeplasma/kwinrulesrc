@@ -6,5 +6,11 @@ wmclass=kitty
 wmclassmatch=1
 
 [General]
-count=1
-rules=6dbc97a5-282b-46d5-a848-1ca0620f8130
+Order=6dbc97a5-282b-46d5-a848-1ca0620f8130,a0eb1735-bd50-4cbd-a466-dcff48c50c1b
+
+[a0eb1735-bd50-4cbd-a466-dcff48c50c1b]
+Description=Steam 的应用设置
+decorationpolicy=shadow
+decorationpolicyrule=2
+wmclass=steam
+wmclassmatch=1
